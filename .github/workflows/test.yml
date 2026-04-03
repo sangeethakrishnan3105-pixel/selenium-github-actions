@@ -3,6 +3,7 @@ name: Selenium Tests
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:   # allows manual trigger
 
 jobs:
   test:
@@ -15,10 +16,19 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v3
         with:
+          distribution: 'temurin'
           java-version: '17'
+
+      - name: Cache Maven Dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.m2
+          key: maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-
 
       - name: Install Chrome
         uses: browser-actions/setup-chrome@v1
 
       - name: Run Tests
-        run: mvn test
+        run: mvn clean test
