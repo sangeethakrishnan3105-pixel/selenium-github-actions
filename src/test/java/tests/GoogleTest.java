@@ -9,7 +9,14 @@ public class GoogleTest {
 
     @Test
     public void testGoogleTitle() {
-        WebDriver driver = new ChromeDriver();
+
+	ChromeOptions options = new ChromeOptions();
+	options.addArguments("--headless");
+	options.addArguments("--no-sandbox");
+	options.addArguments("--disable-dev-shm-usage");
+
+	WebDriver driver = new ChromeDriver(options);
+
         driver.get("https://www.amazon.in");
 	driver.manage().window().maximize();
 
